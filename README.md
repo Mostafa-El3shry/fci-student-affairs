@@ -56,3 +56,4 @@ Confirming pickup requires the student's code. Every transition and configuratio
 `cd backend && pytest` — level bands, load limits, financial hold/unlock, registration rules, full registration → payment → ready → pickup flow (notifications, display masking), add/drop, complaints, file checklist, eligibility rules, permissions, lockout, prerequisite cycles, settings.
 `cd frontend && npm run build` — typecheck + production build.
 Fathey Mohamed Salem
+Mahmoud Eid Alghobary 
