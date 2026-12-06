@@ -1,7 +1,7 @@
 # FCI Student Affairs — Online Services & Pickup Alerts
 
 Faculty of Computers and Information (**شئون طلاب كلية الحاسبات والمعلومات**) · 144-credit-hour system · 4 levels · departments **CS / SE / IT / IS**.
-Sky-glass design system (`sbq.css`, `Shell.tsx`, `ui.tsx`, Tailwind), EN/AR + RTL toggle (`i18n`), signal-only WebSocket realtime with polling fallback, and the student / officer / manager / admin / public-display role split.
+Sky-glass design system (`theme.css`, `Shell.tsx`, `ui.tsx`, Tailwind), EN/AR + RTL toggle (`i18n`), signal-only WebSocket realtime with polling fallback, and the student / officer / manager / admin / public-display role split.
 
 **Stack:** FastAPI + SQLAlchemy (SQLite dev, PostgreSQL via `DATABASE_URL`) · React + TypeScript + Vite + Tailwind · JWT for everyone (students sign in with their university ID).
 

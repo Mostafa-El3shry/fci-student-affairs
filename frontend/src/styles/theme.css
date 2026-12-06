@@ -1,4 +1,4 @@
-/* Smart Bank Queue - design tokens + shared component classes */
+/* FCI Student Affairs - design tokens + shared component classes */
 :root{--blue:#3B8EF0;--pink:#E8267F;--ok:#4FE3B5;--warn:#FFC766;--err:#FF6B88;--t2:#C9E2F0;--bd:rgba(255,255,255,.35);--glass:rgba(12,80,120,.34);--r:26px;--sh:0 12px 32px rgba(4,40,70,.25)}
 *{box-sizing:border-box}
 body{margin:0}

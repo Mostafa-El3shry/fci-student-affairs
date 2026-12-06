@@ -1,4 +1,4 @@
-/** Sky-glass theme. Tokens are CSS variables (src/styles/sbq.css) so Tailwind and the component layer share one source. */
+/** Sky-glass theme. Tokens are CSS variables (src/styles/theme.css) so Tailwind and the component layer share one source. */
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
