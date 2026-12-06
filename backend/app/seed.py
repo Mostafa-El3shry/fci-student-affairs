@@ -75,8 +75,8 @@ SERVICES = [  # code, category, prefix, name, name_ar, fee, pickup, sla_h
     ("GRAD_CLEARANCE", "DOCUMENT", "DOC", "Graduation Clearance", "إخلاء طرف تخرج", 80, True, 72),
 ]
 
-STAFF = [("omar.hassan", "Omar Hassan", "عمر حسن", "TELLER", "FA-1001", 1), ("sara.nabil", "Sara Nabil", "سارة نبيل", "TELLER", "FA-1002", 2),
-         ("yasser.fahmy", "Yasser Fahmy", "ياسر فهمي", "TELLER", "FA-1003", 3), ("mona.adel", "Mona Adel", "منى عادل", "MANAGER", "FA-2001", None),
+STAFF = [("omar.hassan", "Omar Hassan", "عمر حسن", "OFFICER", "FA-1001", 1), ("sara.nabil", "Sara Nabil", "سارة نبيل", "OFFICER", "FA-1002", 2),
+         ("yasser.fahmy", "Yasser Fahmy", "ياسر فهمي", "OFFICER", "FA-1003", 3), ("mona.adel", "Mona Adel", "منى عادل", "MANAGER", "FA-2001", None),
          ("karim.salah", "Karim Salah", "كريم صلاح", "ADMIN", "FA-9001", None)]
 
 # username, name, name_ar, dept, credits, gpa
@@ -184,7 +184,7 @@ def seed(db: Session) -> None:
         return r
 
     ahmed, mariam, youssef, omar_s, salma = by["20260115"], by["20260122"], by["20250307"], by["20260201"], by["20240512"]
-    make(ahmed, "TRANSCRIPT", {"target_entity": "Bank Misr", "language": "EN"}, RS.READY, 0.3, sara, 2)
+    make(ahmed, "TRANSCRIPT", {"target_entity": "Scholarship Office", "language": "EN"}, RS.READY, 0.3, sara, 2)
     make(ahmed, "COMPLAINT", {"category": "GRADES", "subject": "Missing midterm mark", "description": "My CS204 midterm mark does not appear on the portal."}, RS.SUBMITTED, 1.2)
     make(ahmed, "ENROLLMENT_PROOF", {"target_entity": "Military Recruitment Office", "language": "AR"}, RS.COMPLETED, 6, omar, 1)
     make(youssef, "DEPT_AFFILIATION", {"target_entity": "Training company", "language": "EN"}, RS.PROCESSING, 0.8)

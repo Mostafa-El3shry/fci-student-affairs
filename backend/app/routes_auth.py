@@ -11,7 +11,7 @@ from .security import LOCK_MINUTES, MAX_FAILS, current_user, make_token, verify_
 from .services import audit
 
 router = APIRouter(prefix="/api/auth")
-HOME = {Role.STUDENT: "/customer", Role.OFFICER: "/teller", Role.MANAGER: "/manager", Role.ADMIN: "/admin"}
+HOME = {Role.STUDENT: "/student", Role.OFFICER: "/officer", Role.MANAGER: "/manager", Role.ADMIN: "/admin"}
 
 
 def user_json(u: User) -> dict:

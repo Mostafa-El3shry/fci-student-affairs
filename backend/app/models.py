@@ -13,7 +13,7 @@ def utcnow() -> datetime:
 
 class Role:
     STUDENT = "STUDENT"
-    OFFICER = "TELLER"      # Student Affairs Officer
+    OFFICER = "OFFICER"     # Student Affairs Officer
     MANAGER = "MANAGER"     # Student Affairs Manager
     ADMIN = "ADMIN"
 

@@ -66,7 +66,7 @@ export function Register() {
         <div className="stat"><span className="lbl">{tr('Degree', 'الدرجة')}</span><span className="t20 b">{num((sum?.completed_credits ?? 0) + total)} / {num(sum?.total_credits ?? 144)}</span></div></div>
         <div className="row g12 wrap">{sum && <StatusBadge status={sum.standing} />}{sum?.standing === 'ACADEMIC_WARNING' && <span className="badge er">{tr('Max 12 credits', 'الحد الأقصى ١٢ ساعة')}</span>}{lim.max === 21 && <span className="badge ok">{tr('Up to 21 credits', 'حتى ٢١ ساعة')}</span>}</div></div>
       <div className="bar" style={{ height: 10 }} role="progressbar" aria-valuenow={completePct} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${completePct}%` }} /></div>
-      {financial && <div className="row erc t14" role="alert"><Icon name="Lock" className="i16" />{tr('Registration is locked: outstanding balance.', 'التسجيل متوقف: يوجد رصيد مستحق.')} <Link to="/customer/payments" style={{ textDecoration: 'underline' }}>{tr('Pay now', 'ادفع الآن')}</Link></div>}
+      {financial && <div className="row erc t14" role="alert"><Icon name="Lock" className="i16" />{tr('Registration is locked: outstanding balance.', 'التسجيل متوقف: يوجد رصيد مستحق.')} <Link to="/student/payments" style={{ textDecoration: 'underline' }}>{tr('Pay now', 'ادفع الآن')}</Link></div>}
     </Glass>
 
     {held && <Glass className="p20 col g12"><div className="row sp wrap"><span className="t16 b"><Icon name="BookCheck" className="i16" /> {tr('Your semester registration', 'تسجيلك لهذا الفصل')}</span>{reg?.open_request && <Button size="sm" variant="gl" onClick={() => setOpen(reg.open_request.id)}>{reg.open_request.number} · <StatusBadge status={reg.open_request.status} /></Button>}</div>

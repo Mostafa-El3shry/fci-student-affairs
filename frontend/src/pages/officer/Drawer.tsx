@@ -10,14 +10,14 @@ const CHECK: Record<string, [string, string]> = { payment: ['Fee paid', 'تم س
 export function RequestDrawer({ id, onClose, onChanged, windows }: { id: number; onClose: () => void; onChanged: () => void; windows: any[] }) {
   const { tr, lang, num, pick } = useI18n(); const toast = useToast()
   const [r, setR] = useState<any>(null); const [busy, setBusy] = useState(''); const [win, setWin] = useState(''); const [text, setText] = useState(''); const [code, setCode] = useState('')
-  const load = () => api.get(`/api/teller/requests/${id}`).then(setR).catch(e => toast('er', e.message))
+  const load = () => api.get(`/api/officer/requests/${id}`).then(setR).catch(e => toast('er', e.message))
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { setR(null); load() }, [id])
   const run = async (k: string, path: string, body: any, ok: string) => {
     setBusy(k)
-    try { setR(await api.post(`/api/teller/requests/${id}/${path}`, body)); toast('ok', ok); setText(''); setCode(''); onChanged(); load() } catch (e: any) { toast('er', e.message) } finally { setBusy('') }
+    try { setR(await api.post(`/api/officer/requests/${id}/${path}`, body)); toast('ok', ok); setText(''); setCode(''); onChanged(); load() } catch (e: any) { toast('er', e.message) } finally { setBusy('') }
   }
-  const patch = async (path: string, body: any) => { try { await api.patch(`/api/teller/requests/${id}/${path}`, body); await load(); onChanged() } catch (e: any) { toast('er', e.message) } }
+  const patch = async (path: string, body: any) => { try { await api.patch(`/api/officer/requests/${id}/${path}`, body); await load(); onChanged() } catch (e: any) { toast('er', e.message) } }
   if (!r) return <div className="glass drawer"><div className="sk" style={{ height: 200 }} /></div>
   const s = r.student; const pl = r.payload || {}; const review = ['SUBMITTED', 'PROCESSING'].includes(r.status)
   return <div className="glass drawer" role="dialog" aria-label={r.number} style={{ overflowY: 'auto' }}>

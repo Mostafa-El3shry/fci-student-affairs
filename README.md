@@ -19,12 +19,12 @@ cd frontend && npm install && npm run dev      # http://localhost:5173
 ## Demo accounts (password `Affairs@2026Demo`)
 | Portal | Username | Notes |
 |---|---|---|
-| Student `/customer` | `20260115` | CS · L3 · 84 cr · has a transcript **Ready for Pickup** |
+| Student `/student` | `20260115` | CS · L3 · 84 cr · has a transcript **Ready for Pickup** |
 | | `20260122` | SE · L2 · 48 cr · registration under review, one request needs action |
 | | `20250410` | IS · L3 · GPA 1.7 (academic warning, max 12 cr) · **financial hold** — pay the arrears invoice to unlock |
 | | `20260201` | General · L1 · new student (file submission, registration) |
 | | `20240512` | CS · L4 · 138 cr · graduating (21-credit load, graduation clearance eligible) |
-| Affairs officer `/teller` | `omar.hassan` (Window 01), `sara.nabil`, `yasser.fahmy` | |
+| Affairs officer `/officer` | `omar.hassan` (Window 01), `sara.nabil`, `yasser.fahmy` | |
 | Affairs manager `/manager` | `mona.adel` | |
 | Admin `/admin` | `karim.salah` | |
 | Live board | `/display` (`?lang=ar`) | public, masked IDs |

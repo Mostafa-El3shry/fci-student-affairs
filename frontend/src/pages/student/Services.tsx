@@ -12,7 +12,7 @@ function useMine(category: string) {
   useEffect(() => { api.get(`/api/student/requests?category=${category}`).then(setRows).catch(() => setRows([])) }, [category, tick])
   return rows
 }
-const Hold = () => { const { tr } = useI18n(); const { sum } = useStudent(); return sum && !sum.financial_clearance ? <Glass className="p16 row sp wrap" style={{ borderColor: 'var(--err)' }} role="alert"><span className="row erc b"><Icon name="Lock" />{tr('Locked until your outstanding balance is paid.', 'متوقفة حتى سداد الرصيد المستحق.')}</span><Link to="/customer/payments" className="btn sm pri">{tr('Pay now', 'ادفع الآن')}</Link></Glass> : null }
+const Hold = () => { const { tr } = useI18n(); const { sum } = useStudent(); return sum && !sum.financial_clearance ? <Glass className="p16 row sp wrap" style={{ borderColor: 'var(--err)' }} role="alert"><span className="row erc b"><Icon name="Lock" />{tr('Locked until your outstanding balance is paid.', 'متوقفة حتى سداد الرصيد المستحق.')}</span><Link to="/student/payments" className="btn sm pri">{tr('Pay now', 'ادفع الآن')}</Link></Glass> : null }
 const done = (toast: any, tr: any, r: any) => toast('ok', r.status === 'PENDING_PAYMENT' ? tr('Request created — pay the fee to submit it.', 'تم إنشاء الطلب — سدد الرسوم لتقديمه.') : tr('Request submitted to Student Affairs.', 'تم تقديم الطلب لشئون الطلاب.'))
 
 /* ------------------------------------------------------------ file submission */
@@ -101,7 +101,7 @@ export function Documents() {
       <Icon name={ic} className="i32" /><span className="col f1" style={{ gap: 2 }}><b>{s ? pick(s, 'name') : k}</b><span className="sec t12">{s ? money(s.fee, lang) : ''}{s ? ` · ~${s.sla_hours}h` : ''}</span></span></button> })}</div>
     <div className="row top-a g16 wrap">
       <Section icon="FilePlus2" title={tr('Request details', 'تفاصيل الطلب')}>
-        <Field label={tr('Addressed to (entity)', 'الجهة الموجه إليها')} icon="Landmark"><input value={target} maxLength={120} onChange={e => setTarget(e.target.value)} placeholder={tr('e.g. Bank, embassy, employer', 'مثال: بنك، سفارة، جهة عمل')} /></Field>
+        <Field label={tr('Addressed to (entity)', 'الجهة الموجه إليها')} icon="Landmark"><input value={target} maxLength={120} onChange={e => setTarget(e.target.value)} placeholder={tr('e.g. embassy, employer, scholarship office', 'مثال: سفارة، جهة عمل، مكتب منح')} /></Field>
         <div className="col" style={{ gap: 6 }}><span className="lbl">{tr('Document language', 'لغة المستند')}</span><div className="row g12">{(['AR', 'EN'] as const).map(l => <button key={l} className={`chip ${language === l ? 'on' : ''}`} onClick={() => setLanguage(l)}>{l === 'AR' ? 'العربية' : 'English'}</button>)}</div></div>
         <div className="pv row sp t14"><span>{sel ? pick(sel, 'name') : ''}</span><b>{sel ? money(sel.fee, lang) : ''}</b></div>
         <Button icon="Send" loading={busy} disabledReason={why} onClick={submit}>{tr('Request & continue to payment', 'طلب والانتقال للسداد')}</Button></Section>

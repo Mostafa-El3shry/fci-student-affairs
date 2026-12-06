@@ -59,7 +59,7 @@ export function NotFound() {
 
 export function Home() {
   const { tr } = useI18n(); const { user } = useAuth()
-  const items = [['/customer', 'GraduationCap', tr('Student portal', 'بوابة الطالب'), tr('Registration, certificates, complaints, fees and pickup alerts', 'تسجيل المواد والإفادات والشكاوى والمصاريف وإشعارات الاستلام')],
+  const items = [['/student', 'GraduationCap', tr('Student portal', 'بوابة الطالب'), tr('Registration, certificates, complaints, fees and pickup alerts', 'تسجيل المواد والإفادات والشكاوى والمصاريف وإشعارات الاستلام')],
     ['/login', 'Users', tr('Staff', 'العاملون'), tr('Affairs officer · Affairs manager · Admin', 'موظف شئون · مدير شئون · مدير النظام')],
     ['/display', 'Tv', tr('Live pickup board', 'شاشة الاستلام المباشرة'), tr('Requests ready for collection', 'الطلبات الجاهزة للاستلام')]] as const
   return <Frame><div className="col g20" style={{ width: 580, maxWidth: '100%' }}><Brand /><h1 className="t28 b" style={{ margin: 0 }}>{tr('Student Affairs Online Services', 'خدمات شئون الطلاب الإلكترونية')}</h1>

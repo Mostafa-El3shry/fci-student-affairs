@@ -14,14 +14,14 @@ import { Complaints, Documents, FileSubmission, Withdrawal } from './Services'
 import { Payments, Requests } from './Pages'
 
 const NAV: NavItem[] = [
-  { to: '/customer', icon: 'LayoutDashboard', en: 'Dashboard', ar: 'الرئيسية' },
-  { to: '/customer/register', icon: 'BookOpenCheck', en: 'Course registration', ar: 'تسجيل المواد' },
-  { to: '/customer/file', icon: 'FolderInput', en: 'File submission', ar: 'تقديم ملف' },
-  { to: '/customer/withdrawal', icon: 'FolderOutput', en: 'File withdrawal', ar: 'سحب ملف' },
-  { to: '/customer/complaints', icon: 'MessageSquareWarning', en: 'Complaints', ar: 'الشكاوى' },
-  { to: '/customer/documents', icon: 'FileText', en: 'Statements & certificates', ar: 'الإفادات والشهادات' },
-  { to: '/customer/payments', icon: 'Wallet', en: 'Fees & payments', ar: 'دفع المصاريف' },
-  { to: '/customer/requests', icon: 'History', en: 'My requests', ar: 'طلباتي' },
+  { to: '/student', icon: 'LayoutDashboard', en: 'Dashboard', ar: 'الرئيسية' },
+  { to: '/student/register', icon: 'BookOpenCheck', en: 'Course registration', ar: 'تسجيل المواد' },
+  { to: '/student/file', icon: 'FolderInput', en: 'File submission', ar: 'تقديم ملف' },
+  { to: '/student/withdrawal', icon: 'FolderOutput', en: 'File withdrawal', ar: 'سحب ملف' },
+  { to: '/student/complaints', icon: 'MessageSquareWarning', en: 'Complaints', ar: 'الشكاوى' },
+  { to: '/student/documents', icon: 'FileText', en: 'Statements & certificates', ar: 'الإفادات والشهادات' },
+  { to: '/student/payments', icon: 'Wallet', en: 'Fees & payments', ar: 'دفع المصاريف' },
+  { to: '/student/requests', icon: 'History', en: 'My requests', ar: 'طلباتي' },
 ]
 
 function Dashboard() {
@@ -30,12 +30,12 @@ function Dashboard() {
   useEffect(() => { api.get('/api/student/requests').then(r => setRecent(r.slice(0, 5))).catch(() => setRecent([])) }, [tick])
   if (!sum) return <div className="sk" style={{ height: 200 }} />
   const pct = Math.min(100, Math.round(sum.completed_credits / sum.total_credits * 100))
-  const tiles = [['/customer/register', 'BookOpenCheck', tr('Register courses', 'تسجيل المواد')], ['/customer/documents', 'FileText', tr('Request a statement', 'طلب إفادة')], ['/customer/complaints', 'MessageSquareWarning', tr('Submit a complaint', 'تقديم شكوى')],
-    ['/customer/file', 'FolderInput', tr('Submit admission file', 'تقديم ملف القبول')], ['/customer/withdrawal', 'FolderOutput', tr('Withdraw / transfer file', 'سحب / تحويل الملف')], ['/customer/payments', 'Wallet', tr('Pay fees', 'دفع المصاريف')]]
+  const tiles = [['/student/register', 'BookOpenCheck', tr('Register courses', 'تسجيل المواد')], ['/student/documents', 'FileText', tr('Request a statement', 'طلب إفادة')], ['/student/complaints', 'MessageSquareWarning', tr('Submit a complaint', 'تقديم شكوى')],
+    ['/student/file', 'FolderInput', tr('Submit admission file', 'تقديم ملف القبول')], ['/student/withdrawal', 'FolderOutput', tr('Withdraw / transfer file', 'سحب / تحويل الملف')], ['/student/payments', 'Wallet', tr('Pay fees', 'دفع المصاريف')]]
   return <>
     <PageHead title={tr(`Welcome, ${sum.name.split(' ')[0]}`, `أهلًا، ${sum.name_ar.split(' ')[0] || sum.name}`)} sub={`${tr('Student ID', 'الرقم الجامعي')} ${sum.student_id}`} />
     {sum.ready.map(r => <PickupCard key={r.id} r={r} />)}
-    {!sum.financial_clearance && <Glass className="p16 row sp wrap" style={{ borderColor: 'var(--err)' }} role="alert"><div className="row erc b"><Icon name="Lock" />{tr('Registration and document requests are locked until your outstanding balance is paid.', 'التسجيل وطلبات الإفادات متوقفة حتى سداد الرصيد المستحق.')}</div><Link to="/customer/payments" className="btn sm pri">{tr('Pay now', 'ادفع الآن')} · {money(sum.unpaid_total, lang)}</Link></Glass>}
+    {!sum.financial_clearance && <Glass className="p16 row sp wrap" style={{ borderColor: 'var(--err)' }} role="alert"><div className="row erc b"><Icon name="Lock" />{tr('Registration and document requests are locked until your outstanding balance is paid.', 'التسجيل وطلبات الإفادات متوقفة حتى سداد الرصيد المستحق.')}</div><Link to="/student/payments" className="btn sm pri">{tr('Pay now', 'ادفع الآن')} · {money(sum.unpaid_total, lang)}</Link></Glass>}
     <div className="row g16 wrap">
       <Kpi icon="Building2" label={tr('Department', 'القسم')} value={sum.department === 'General' ? tr('General', 'عام') : sum.department} sub={DEPT_NAME[sum.department]?.[lang === 'ar' ? 1 : 0]} />
       <Kpi icon="Layers" label={tr('Level', 'المستوى')} value={num(sum.level)} sub={tr('of 4 levels', 'من ٤ مستويات')} />
@@ -49,7 +49,7 @@ function Dashboard() {
       <div className="t14 sec">{tr(`This semester: ${sum.registered_credits} credits registered · allowed load ${sum.limits.min}–${sum.limits.max} credits`, `هذا الفصل: ${num(sum.registered_credits)} ساعة مسجلة · العبء المسموح ${num(sum.limits.min)}–${num(sum.limits.max)} ساعة`)}{sum.standing === 'ACADEMIC_WARNING' && <span className="erc"> · {tr('Academic warning limits you to 12 credits.', 'الإنذار الأكاديمي يحدد العبء بـ ١٢ ساعة.')}</span>}</div>
     </Glass>
     <div className="cardrow">{tiles.map(([to, ic, t]) => <Link key={to} to={to} className="glass p16 row g12"><Icon name={ic as any} className="i24" /><span className="b f1">{t}</span><Icon name="ChevronRight" className="rtl-flip i16" /></Link>)}</div>
-    <Glass className="p20 col g12"><div className="row sp"><span className="t16 b">{tr('Recent requests', 'أحدث الطلبات')}</span><Link to="/customer/requests" className="sb t14" style={{ textDecoration: 'underline' }}>{tr('View all', 'عرض الكل')}</Link></div>
+    <Glass className="p20 col g12"><div className="row sp"><span className="t16 b">{tr('Recent requests', 'أحدث الطلبات')}</span><Link to="/student/requests" className="sb t14" style={{ textDecoration: 'underline' }}>{tr('View all', 'عرض الكل')}</Link></div>
       <RequestTable rows={recent} onOpen={setOpen} /></Glass>
     {open && <RequestModal id={open} onClose={() => setOpen(null)} />}
     <span className="sr">{fmtDate(null, lang)}</span>
@@ -75,17 +75,17 @@ export default function StudentApp() {
   const panel = (close: () => void) => <div className="col g12">
     <div className="row sp"><b>{tr('Notifications', 'الإشعارات')}</b>{notifs.unread > 0 && <button className="chip" onClick={markRead}>{tr('Mark all read', 'تعليم الكل كمقروء')}</button>}</div>
     {notifs.items.length === 0 && <span className="sec">{tr('No notifications', 'لا توجد إشعارات')}</span>}
-    {notifs.items.slice(0, 12).map(n => <Link key={n.id} to="/customer/requests" onClick={close} className="pv col" style={{ gap: 4, borderColor: n.kind === 'READY' ? 'var(--pink)' : undefined, opacity: n.read ? .75 : 1 }}>
+    {notifs.items.slice(0, 12).map(n => <Link key={n.id} to="/student/requests" onClick={close} className="pv col" style={{ gap: 4, borderColor: n.kind === 'READY' ? 'var(--pink)' : undefined, opacity: n.read ? .75 : 1 }}>
       <span className="row b t14"><Icon name={n.kind === 'READY' ? 'PackageCheck' : n.kind === 'PAYMENT' ? 'Wallet' : 'Bell'} className="i16" />{lang === 'ar' ? n.title_ar : n.title}</span>
       {(n.body || n.body_ar) && <span className="sec t12">{lang === 'ar' ? n.body_ar : n.body}</span>}<span className="sec t12">{fmtDate(n.created_at, lang)}</span></Link>)}
-    <Link to="/customer/requests" onClick={close} className="sb t14 tc" style={{ textDecoration: 'underline' }}>{tr('Open my requests', 'فتح طلباتي')}</Link></div>
+    <Link to="/student/requests" onClick={close} className="sb t14 tc" style={{ textDecoration: 'underline' }}>{tr('Open my requests', 'فتح طلباتي')}</Link></div>
   return <StudentCtx.Provider value={{ sum, reload: live.refresh, tick, notifs }}>
     <StaffShell nav={NAV} live={live} title={tr('Student portal', 'بوابة الطالب')} notifDot={notifs.unread > 0} bellPanel={panel} onBell={markRead}
       scope={user?.username}>
       <Routes>
         <Route index element={<Dashboard />} /><Route path="register" element={<Register />} /><Route path="file" element={<FileSubmission />} />
         <Route path="withdrawal" element={<Withdrawal />} /><Route path="complaints" element={<Complaints />} /><Route path="documents" element={<Documents />} />
-        <Route path="payments" element={<Payments />} /><Route path="requests" element={<Requests />} /><Route path="*" element={<Navigate to="/customer" replace />} />
+        <Route path="payments" element={<Payments />} /><Route path="requests" element={<Requests />} /><Route path="*" element={<Navigate to="/student" replace />} />
       </Routes>
     </StaffShell></StudentCtx.Provider>
 }

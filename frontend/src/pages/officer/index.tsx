@@ -10,11 +10,11 @@ import { CAT_NAME, DEPTS, Dept, fmtDate, svcName } from '../../lib/labels'
 import { RequestDrawer } from './Drawer'
 
 const NAV: NavItem[] = [
-  { to: '/teller', icon: 'LayoutDashboard', en: 'Overview', ar: 'نظرة عامة' },
-  { to: '/teller/queue', icon: 'ListOrdered', en: 'Requests queue', ar: 'طابور الطلبات' },
-  { to: '/teller/pickup', icon: 'PackageCheck', en: 'Pickup desk', ar: 'مكتب الاستلام' },
-  { to: '/teller/windows', icon: 'MonitorSmartphone', en: 'Windows', ar: 'الشبابيك' },
-  { to: '/teller/alerts', icon: 'BellRing', en: 'Alert log', ar: 'سجل الإشعارات' },
+  { to: '/officer', icon: 'LayoutDashboard', en: 'Overview', ar: 'نظرة عامة' },
+  { to: '/officer/requests', icon: 'ListOrdered', en: 'Requests', ar: 'الطلبات' },
+  { to: '/officer/pickup', icon: 'PackageCheck', en: 'Pickup desk', ar: 'مكتب الاستلام' },
+  { to: '/officer/windows', icon: 'MonitorSmartphone', en: 'Windows', ar: 'الشبابيك' },
+  { to: '/officer/alerts', icon: 'BellRing', en: 'Alert log', ar: 'سجل الإشعارات' },
 ]
 
 export function Spark({ data, color = 'var(--blue)' }: { data: number[]; color?: string }) {
@@ -24,13 +24,13 @@ export function Spark({ data, color = 'var(--blue)' }: { data: number[]; color?:
 }
 
 function useWindows() {
-  const [w, setW] = useState<any[]>([]); const load = useCallback(() => api.get('/api/teller/windows').then(setW).catch(() => {}), [])
+  const [w, setW] = useState<any[]>([]); const load = useCallback(() => api.get('/api/officer/windows').then(setW).catch(() => {}), [])
   useEffect(() => { load() }, [load]); return { windows: w, reloadWindows: load }
 }
 
 function Overview({ tick, goto }: { tick: number; goto: (s: string) => void }) {
   const { tr, num } = useI18n(); const [d, setD] = useState<any>(null); const [err, setErr] = useState(false)
-  const load = useCallback(async () => { try { setD(await api.get('/api/teller/overview')); setErr(false) } catch { setErr(true) } }, [])
+  const load = useCallback(async () => { try { setD(await api.get('/api/officer/overview')); setErr(false) } catch { setErr(true) } }, [])
   useEffect(() => { load() }, [load, tick])
   if (err && !d) return <ErrorState onRetry={load} />
   if (!d) return <SkeletonBlock rows={3} />
@@ -45,7 +45,7 @@ function Overview({ tick, goto }: { tick: number; goto: (s: string) => void }) {
       <Glass className="p20 col f1"><span className="lbl">{tr('Requests created (7 days)', 'الطلبات المنشأة (٧ أيام)')}</span><Spark data={d.spark.created} /></Glass>
       <Glass className="p20 col f1"><span className="lbl">{tr('Completed (7 days)', 'المكتملة (٧ أيام)')}</span><Spark data={d.spark.completed} color="var(--ok)" /></Glass>
       <Glass className="p20 col f1"><span className="lbl">{tr('Pending by department', 'المعلق حسب القسم')}</span><div className="row wrap g12">{Object.entries(d.by_dept).map(([k, v]) => <span key={k} className="badge bl">{k === 'General' ? tr('General', 'عام') : k}: {num(v as number)}</span>)}</div></Glass></div>
-    <div className="row g12"><Button icon="ListOrdered" onClick={() => goto('queue')}>{tr('Open requests queue', 'فتح طابور الطلبات')}</Button><Button variant="gl" icon="PackageCheck" onClick={() => goto('pickup')}>{tr('Pickup desk', 'مكتب الاستلام')}</Button></div>
+    <div className="row g12"><Button icon="ListOrdered" onClick={() => goto('requests')}>{tr('Open requests', 'فتح الطلبات')}</Button><Button variant="gl" icon="PackageCheck" onClick={() => goto('pickup')}>{tr('Pickup desk', 'مكتب الاستلام')}</Button></div>
   </>
 }
 
@@ -53,7 +53,7 @@ export function RequestList({ tick, windows, onChanged, forced, title, sub, empt
   const { tr, num, lang } = useI18n()
   const [status, setStatus] = useState(forced ?? 'SUBMITTED,PROCESSING'); const [category, setCategory] = useState(''); const [dept, setDept] = useState(''); const [search, setSearch] = useState(''); const [page, setPage] = useState(1)
   const [d, setD] = useState<any>(null); const [err, setErr] = useState(false); const [open, setOpen] = useState<number | null>(null)
-  const load = useCallback(async () => { try { setD(await api.get('/api/teller/requests' + qs({ status, category, dept, search, page }))); setErr(false) } catch { setErr(true) } }, [status, category, dept, search, page])
+  const load = useCallback(async () => { try { setD(await api.get('/api/officer/requests' + qs({ status, category, dept, search, page }))); setErr(false) } catch { setErr(true) } }, [status, category, dept, search, page])
   useEffect(() => { load() }, [load, tick])
   const STAT = [['SUBMITTED,PROCESSING', tr('To review', 'للمراجعة')], ['PENDING_PAYMENT', tr('Pending payment', 'بانتظار السداد')], ['NEEDS_ACTION', tr('Needs action', 'يحتاج إجراء')], ['READY', tr('Ready', 'جاهز')], ['COMPLETED', tr('Completed', 'مكتمل')], ['REJECTED,CANCELLED', tr('Closed', 'مغلق')]]
   return <>
@@ -77,7 +77,7 @@ export function RequestList({ tick, windows, onChanged, forced, title, sub, empt
 function Windows({ tick, onChanged }: { tick: number; onChanged: () => void }) {
   const { tr, pick, num } = useI18n(); const toast = useToast(); const { windows, reloadWindows } = useWindows()
   useEffect(() => { reloadWindows() }, [tick, reloadWindows])
-  const set = async (id: number, status: string) => { try { await api.post(`/api/teller/windows/${id}/status`, { status }); toast('ok', tr('Window updated', 'تم تحديث الشباك')); reloadWindows(); onChanged() } catch (e: any) { toast('er', e.message) } }
+  const set = async (id: number, status: string) => { try { await api.post(`/api/officer/windows/${id}/status`, { status }); toast('ok', tr('Window updated', 'تم تحديث الشباك')); reloadWindows(); onChanged() } catch (e: any) { toast('er', e.message) } }
   return <>
     <PageHead title={tr('Pickup windows', 'شبابيك الاستلام')} sub={tr('Window status is shown on the public pickup board.', 'تظهر حالة الشباك على شاشة الاستلام العامة.')} />
     <div className="cardrow">{windows.map(w => <Glass key={w.id} className="p20 col g12" style={{ borderColor: w.mine ? 'var(--blue)' : undefined }}>
@@ -88,7 +88,7 @@ function Windows({ tick, onChanged }: { tick: number; onChanged: () => void }) {
 
 function Alerts({ tick }: { tick: number }) {
   const { tr, lang } = useI18n(); const [d, setD] = useState<any[] | null>(null)
-  useEffect(() => { api.get('/api/teller/alerts').then(setD).catch(() => setD([])) }, [tick])
+  useEffect(() => { api.get('/api/officer/alerts').then(setD).catch(() => setD([])) }, [tick])
   return <>
     <PageHead title={tr('Ready-for-pickup alert log', 'سجل إشعارات الجاهزية للاستلام')} sub={tr('In-app, SMS and email deliveries (SMS/email are logged — no gateway in the demo).', 'الإشعارات داخل التطبيق والرسائل والبريد (تُسجل الرسائل — لا توجد بوابة إرسال في النسخة التجريبية).')} />
     <Glass className="p16">{!d ? <SkeletonBlock /> : d.length === 0 ? <EmptyState icon="BellOff" title={tr('No alerts sent yet', 'لم تُرسل إشعارات بعد')} /> :
@@ -96,19 +96,19 @@ function Alerts({ tick }: { tick: number }) {
         <tbody>{d.map(a => <tr key={a.id}><td className="b">{a.meta.request_number}</td><td dir="ltr">{a.student}</td><td><span className="badge bl"><Icon name={a.channel === 'IN_APP' ? 'Bell' : a.channel === 'SMS' ? 'MessageSquare' : 'Mail'} className="i16" />{a.channel}</span></td><td>{lang === 'ar' ? a.meta.window_ar : a.meta.window}</td><td dir="ltr">{a.meta.pickup_code}</td><td className="sec">{fmtDate(a.at, lang)}</td></tr>)}</tbody></table>}</Glass></>
 }
 
-export default function TellerApp() {
+export default function OfficerApp() {
   const { user } = useAuth(); const { tr } = useI18n(); const { windows, reloadWindows } = useWindows(); const [tick, setTick] = useState(0)
   const [ready, setReady] = useState(0); const go = useNavigate()
-  const load = useCallback(async () => { const o = await api.get('/api/teller/overview'); setReady(o.ready); setTick(t => t + 1) }, [])
+  const load = useCallback(async () => { const o = await api.get('/api/officer/overview'); setReady(o.ready); setTick(t => t + 1) }, [])
   const live = useLive('affairs', load)
   const bump = () => { live.refresh(); reloadWindows() }
   return <StaffShell nav={NAV} title={tr('Student Affairs workspace', 'مساحة عمل شئون الطلاب')} live={live} notifDot={ready > 0} scope={user?.window ?? undefined}>
     <Routes>
-      <Route index element={<Overview tick={tick} goto={(x: string) => go(`/teller/${x}`)} />} />
-      <Route path="queue" element={<RequestList tick={tick} windows={windows} onChanged={bump} title={tr('Requests queue', 'طابور الطلبات')} />} />
+      <Route index element={<Overview tick={tick} goto={(x: string) => go(`/officer/${x}`)} />} />
+      <Route path="requests" element={<RequestList tick={tick} windows={windows} onChanged={bump} title={tr('Requests', 'الطلبات')} />} />
       <Route path="pickup" element={<RequestList tick={tick} windows={windows} onChanged={bump} forced="READY" title={tr('Pickup desk', 'مكتب الاستلام')} sub={tr('Open a request, ask for the student ID and pickup code, then confirm.', 'افتح الطلب واطلب الكارنيه وكود الاستلام ثم أكد التسليم.')} empty={tr('Nothing is waiting for pickup', 'لا يوجد ما ينتظر الاستلام')} />} />
       <Route path="windows" element={<Windows tick={tick} onChanged={bump} />} /><Route path="alerts" element={<Alerts tick={tick} />} />
-      <Route path="*" element={<Navigate to="/teller" replace />} />
+      <Route path="*" element={<Navigate to="/officer" replace />} />
     </Routes>
   </StaffShell>
 }

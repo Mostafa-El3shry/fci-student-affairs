@@ -12,8 +12,8 @@ from .models import Course, Enrollment, Invoice, Notification, Request, Role, RS
 from .realtime import hub
 from .security import require_role
 
-teller = APIRouter(prefix="/api/teller")
-router = teller
+officer = APIRouter(prefix="/api/officer")
+router = officer
 staff = require_role(Role.OFFICER, Role.MANAGER)
 
 
@@ -53,7 +53,7 @@ def _out(db: Session, r: Request):
     return svc.req_json(db, r, True)
 
 
-@teller.get("/overview")
+@officer.get("/overview")
 def overview(u: User = Depends(staff), db: Session = Depends(get_db)):
     cnt = lambda *st: db.scalar(select(func.count(Request.id)).where(Request.status.in_(st))) or 0
     today = utcnow().replace(hour=0, minute=0, second=0, microsecond=0)
@@ -71,13 +71,13 @@ def overview(u: User = Depends(staff), db: Session = Depends(get_db)):
             "window": u.window.name if u.window else None, "window_ar": u.window.name_ar if u.window else None}
 
 
-@teller.get("/requests")
+@officer.get("/requests")
 def requests(status: str = "", category: str = "", dept: str = "", search: str = "", page: int = 1, page_size: int = 10, overdue: bool = False,
              u: User = Depends(staff), db: Session = Depends(get_db)):
     return listing(db, status=status, category=category, dept=dept, search=search, page=max(1, page), page_size=min(50, page_size), overdue=overdue)
 
 
-@teller.get("/requests/{rid}")
+@officer.get("/requests/{rid}")
 def detail(rid: int, u: User = Depends(staff), db: Session = Depends(get_db)):
     r = _get(db, rid)
     out = svc.req_json(db, r, True)
@@ -119,14 +119,14 @@ class Item(BaseModel):
     value: str | bool
 
 
-@teller.post("/requests/{rid}/start")
+@officer.post("/requests/{rid}/start")
 def start(rid: int, u: User = Depends(staff), db: Session = Depends(get_db)):
     r = _get(db, rid)
     svc.start(db, r, u)
     return _out(db, r)
 
 
-@teller.post("/requests/{rid}/ready")
+@officer.post("/requests/{rid}/ready")
 def ready(rid: int, body: Win, u: User = Depends(staff), db: Session = Depends(get_db)):
     r = _get(db, rid)
     svc.mark_ready(db, r, u, body.window_id)
@@ -135,35 +135,35 @@ def ready(rid: int, body: Win, u: User = Depends(staff), db: Session = Depends(g
     return out
 
 
-@teller.post("/requests/{rid}/pickup")
+@officer.post("/requests/{rid}/pickup")
 def pickup(rid: int, body: Code, u: User = Depends(staff), db: Session = Depends(get_db)):
     r = _get(db, rid)
     svc.confirm_pickup(db, r, u, body.code)
     return _out(db, r)
 
 
-@teller.post("/requests/{rid}/needs-action")
+@officer.post("/requests/{rid}/needs-action")
 def needs_action(rid: int, body: Text, u: User = Depends(staff), db: Session = Depends(get_db)):
     r = _get(db, rid)
     svc.needs_action(db, r, u, body.note)
     return _out(db, r)
 
 
-@teller.post("/requests/{rid}/reject")
+@officer.post("/requests/{rid}/reject")
 def reject(rid: int, body: Text, u: User = Depends(staff), db: Session = Depends(get_db)):
     r = _get(db, rid)
     svc.needs_action(db, r, u, body.note, reject=True)
     return _out(db, r)
 
 
-@teller.post("/requests/{rid}/respond")
+@officer.post("/requests/{rid}/respond")
 def respond(rid: int, body: Text, u: User = Depends(staff), db: Session = Depends(get_db)):
     r = _get(db, rid)
     svc.respond(db, r, u, body.note)
     return _out(db, r)
 
 
-@teller.patch("/requests/{rid}/checklist")
+@officer.patch("/requests/{rid}/checklist")
 def checklist(rid: int, body: Item, u: User = Depends(staff), db: Session = Depends(get_db)):
     r = _get(db, rid)
     pl = svc.jl(r.payload)
@@ -178,7 +178,7 @@ def checklist(rid: int, body: Item, u: User = Depends(staff), db: Session = Depe
     return _out(db, r)
 
 
-@teller.patch("/requests/{rid}/clearance")
+@officer.patch("/requests/{rid}/clearance")
 def clearance(rid: int, body: Item, u: User = Depends(staff), db: Session = Depends(get_db)):
     r = _get(db, rid)
     pl = svc.jl(r.payload)
@@ -193,7 +193,7 @@ def clearance(rid: int, body: Item, u: User = Depends(staff), db: Session = Depe
     return _out(db, r)
 
 
-@teller.get("/windows")
+@officer.get("/windows")
 def windows(u: User = Depends(staff), db: Session = Depends(get_db)):
     busy = {w: n for w, n in db.execute(select(Request.window_id, func.count(Request.id)).where(Request.status == RS.READY).group_by(Request.window_id))}
     return [{"id": w.id, "name": w.name, "name_ar": w.name_ar, "status": w.status, "ready": busy.get(w.id, 0), "mine": w.id == u.window_id} for w in db.scalars(select(Window).order_by(Window.id))]
@@ -203,7 +203,7 @@ class WinStatus(BaseModel):
     status: str
 
 
-@teller.post("/windows/{wid}/status")
+@officer.post("/windows/{wid}/status")
 def window_status(wid: int, body: WinStatus, u: User = Depends(staff), db: Session = Depends(get_db)):
     w = db.get(Window, wid)
     if not w or body.status not in ("ONLINE", "BUSY", "BREAK", "OFFLINE"):
@@ -216,7 +216,7 @@ def window_status(wid: int, body: WinStatus, u: User = Depends(staff), db: Sessi
     return {"ok": True}
 
 
-@teller.get("/alerts")
+@officer.get("/alerts")
 def alerts(u: User = Depends(staff), db: Session = Depends(get_db)):
     """Delivery log of Ready-for-Pickup alerts (in-app / SMS / email)."""
     rows = db.execute(select(Notification, User).join(User, User.id == Notification.user_id).where(Notification.kind == "READY").order_by(Notification.id.desc()).limit(60)).all()

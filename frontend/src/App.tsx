@@ -6,8 +6,8 @@ import { Forbidden, Home, Login, NotFound } from './pages/shared/Auth'
 import { ToastProvider } from './components/ui'
 import { I18nProvider } from './i18n'
 
-const StudentApp = lazy(() => import('./pages/customer'))
-const TellerApp = lazy(() => import('./pages/teller'))
+const StudentApp = lazy(() => import('./pages/student'))
+const OfficerApp = lazy(() => import('./pages/officer'))
 const ManagerApp = lazy(() => import('./pages/manager'))
 const AdminApp = lazy(() => import('./pages/admin'))
 const DisplayApp = lazy(() => import('./pages/display'))
@@ -29,9 +29,9 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/login" element={<Login />} />
             <Route path="/403" element={<Forbidden />} />
-            <Route path="/customer/*" element={<Guard role="STUDENT"><StudentApp /></Guard>} />
+            <Route path="/student/*" element={<Guard role="STUDENT"><StudentApp /></Guard>} />
             <Route path="/display" element={<DisplayApp />} />
-            <Route path="/teller/*" element={<Guard role="TELLER"><TellerApp /></Guard>} />
+            <Route path="/officer/*" element={<Guard role="OFFICER"><OfficerApp /></Guard>} />
             <Route path="/manager/*" element={<Guard role="MANAGER"><ManagerApp /></Guard>} />
             <Route path="/admin/*" element={<Guard role="ADMIN"><AdminApp /></Guard>} />
             <Route path="*" element={<NotFound />} />

@@ -18,7 +18,7 @@ export function Brand({ small }: { small?: boolean }) {
     {!small && <span className="col brand-t" style={{ gap: 0 }}><span className="b t16">{tr('FCI Student Affairs', 'شئون طلاب الحاسبات والمعلومات')}</span><span className="sec t12">{tr('Faculty of Computers & Information', 'كلية الحاسبات والمعلومات')}</span></span>}</div>
 }
 
-const ROLE_LABEL = { STUDENT: ['STUDENT', 'طالب'], TELLER: ['AFFAIRS OFFICER', 'موظف شئون الطلاب'], MANAGER: ['AFFAIRS MANAGER', 'مدير شئون الطلاب'], ADMIN: ['ADMIN', 'مدير النظام'] } as const
+const ROLE_LABEL = { STUDENT: ['STUDENT', 'طالب'], OFFICER: ['AFFAIRS OFFICER', 'موظف شئون الطلاب'], MANAGER: ['AFFAIRS MANAGER', 'مدير شئون الطلاب'], ADMIN: ['ADMIN', 'مدير النظام'] } as const
 
 export function StaffShell({ nav, title, children, live, notifDot, onBell, bellPanel, scope }: {
   nav: NavItem[]; title: string; children: ReactNode; live?: { connected: boolean; updatedAt: Date | null }; notifDot?: boolean

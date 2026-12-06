@@ -11,7 +11,7 @@ button{font:inherit;color:inherit}
 .frame::before{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.3);border-radius:36px;pointer-events:none;z-index:3}
 .sky::after{content:"";position:fixed;left:-10%;right:-10%;bottom:-30px;height:200px;pointer-events:none;z-index:0;opacity:.5;background:radial-gradient(ellipse 28% 50% at 12% 100%,#fff,transparent 72%),radial-gradient(ellipse 34% 62% at 48% 106%,#fff,transparent 72%),radial-gradient(ellipse 26% 48% at 86% 100%,#fff,transparent 72%)}
 .lay{position:relative;z-index:1}
-/* Customer phone shell: 419 frame / 393 screen on desktop, full-bleed on a real phone */
+/* Student phone shell: 419 frame / 393 screen on desktop, full-bleed on a real phone */
 .ph{width:100%;max-width:419px;min-height:100vh;min-height:100dvh;padding:12px;margin:0 auto;position:relative;z-index:1}
 .ph.tall{min-height:min(878px,100dvh)}
 .scr{position:relative;z-index:1;width:100%;min-height:calc(100vh - 24px);min-height:calc(100dvh - 24px);border-radius:26px;border:1px solid rgba(255,255,255,.2);display:flex;flex-direction:column;padding:20px;gap:16px}

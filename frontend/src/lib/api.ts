@@ -51,7 +51,7 @@ export const qs = (o: Record<string, string | number | boolean | undefined | nul
   return s ? '?' + s : ''
 }
 
-export type Role = 'STUDENT' | 'TELLER' | 'MANAGER' | 'ADMIN'
+export type Role = 'STUDENT' | 'OFFICER' | 'MANAGER' | 'ADMIN'
 export type Dept = 'General' | 'CS' | 'SE' | 'IT' | 'IS'
 export interface User {
   id: number; username: string; full_name: string; full_name_ar: string; employee_id: string; role: Role

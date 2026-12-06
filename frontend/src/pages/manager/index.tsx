@@ -6,7 +6,7 @@ import { api, qs } from '../../lib/api'
 import { useLive } from '../../lib/live'
 import { useI18n } from '../../i18n'
 import { COMPLAINT_CATS, DEPT_NAME, fmtDate } from '../../lib/labels'
-import { RequestList } from '../teller'
+import { RequestList } from '../officer'
 
 const NAV: NavItem[] = [
   { to: '/manager', icon: 'LayoutDashboard', en: 'Dashboard', ar: 'لوحة التحكم' },
@@ -82,7 +82,7 @@ export function AuditTable({ path }: { path: string }) {
 
 export default function ManagerApp() {
   const { tr } = useI18n(); const [tick, setTick] = useState(0); const [windows, setWindows] = useState<any[]>([])
-  const load = useCallback(async () => { setWindows(await api.get('/api/teller/windows')); setTick(t => t + 1) }, [])
+  const load = useCallback(async () => { setWindows(await api.get('/api/officer/windows')); setTick(t => t + 1) }, [])
   const live = useLive('affairs', load)
   return <StaffShell nav={NAV} title={tr('Student Affairs management', 'إدارة شئون الطلاب')} live={live}>
     <Routes>

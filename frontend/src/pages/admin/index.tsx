@@ -86,7 +86,7 @@ function SvcForm({ init, onClose, onSaved }: { init: any; onClose: () => void; o
 }
 
 /* ------------------------------------------------------------ staff */
-const ROLES: [string, string, string][] = [['TELLER', 'Affairs officer', 'موظف شئون'], ['MANAGER', 'Affairs manager', 'مدير شئون'], ['ADMIN', 'Admin', 'مدير النظام']]
+const ROLES: [string, string, string][] = [['OFFICER', 'Affairs officer', 'موظف شئون'], ['MANAGER', 'Affairs manager', 'مدير شئون'], ['ADMIN', 'Admin', 'مدير النظام']]
 function Staff() {
   const { tr, lang, pick } = useI18n(); const toast = useToast(); const { data, error, loading, reload } = useAsync(() => api.get('/api/admin/staff'))
   const [add, setAdd] = useState(false); const [act, setAct] = useState<any>(null)
@@ -102,14 +102,14 @@ function Staff() {
   </>
 }
 function NewStaff({ windows, onClose, onSaved }: { windows: any[]; onClose: () => void; onSaved: () => void }) {
-  const { tr, lang, pick } = useI18n(); const [f, setF] = useState<any>({ username: '', full_name: '', full_name_ar: '', role: 'TELLER', employee_id: '', window_id: '', password: '' }); const [err, setErr] = useState('')
+  const { tr, lang, pick } = useI18n(); const [f, setF] = useState<any>({ username: '', full_name: '', full_name_ar: '', role: 'OFFICER', employee_id: '', window_id: '', password: '' }); const [err, setErr] = useState('')
   const set = (k: string, v: any) => setF((s: any) => ({ ...s, [k]: v }))
   const go = async () => { try { await api.post('/api/admin/staff', { ...f, window_id: f.window_id ? +f.window_id : null }); onSaved() } catch (e: any) { setErr(e.message) } }
   return <Modal title={tr('New staff account', 'حساب موظف جديد')} onClose={onClose} footer={<><Button variant="gl" onClick={onClose}>{tr('Cancel', 'إلغاء')}</Button><Button onClick={go}>{tr('Create', 'إنشاء')}</Button></>}>
     <Field label={tr('Username', 'اسم المستخدم')}><input dir="ltr" value={f.username} onChange={e => set('username', e.target.value.toLowerCase())} placeholder="first.last" /></Field>
     <Field label="Full name (EN)"><input value={f.full_name} onChange={e => set('full_name', e.target.value)} /></Field><Field label="الاسم (AR)"><input dir="rtl" value={f.full_name_ar} onChange={e => set('full_name_ar', e.target.value)} /></Field>
     <div className="row g12"><Field label={tr('Role', 'الدور')}><select value={f.role} onChange={e => set('role', e.target.value)}>{ROLES.map(r => <option key={r[0]} value={r[0]}>{r[lang === 'ar' ? 2 : 1]}</option>)}</select></Field>
-      {f.role === 'TELLER' && <Field label={tr('Window', 'الشباك')}><select value={f.window_id} onChange={e => set('window_id', e.target.value)}><option value="">—</option>{windows.map(w => <option key={w.id} value={w.id}>{pick(w, 'name')}</option>)}</select></Field>}</div>
+      {f.role === 'OFFICER' && <Field label={tr('Window', 'الشباك')}><select value={f.window_id} onChange={e => set('window_id', e.target.value)}><option value="">—</option>{windows.map(w => <option key={w.id} value={w.id}>{pick(w, 'name')}</option>)}</select></Field>}</div>
     <Field label={tr('Initial password', 'كلمة المرور المبدئية')} icon="Lock"><input type="password" autoComplete="new-password" value={f.password} onChange={e => set('password', e.target.value)} /></Field>
     <span className="sec t12">{tr('10+ characters with upper and lower case, a number and a symbol.', '١٠ أحرف أو أكثر بحروف كبيرة وصغيرة ورقم ورمز.')}</span>{err && <div className="erc t14" role="alert">{err}</div>}</Modal>
 }
